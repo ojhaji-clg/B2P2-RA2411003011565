@@ -2,26 +2,34 @@ import java.util.*;
 public class PalindromeCheckerApp {
     public static void main(String[] args) {
 
-        // Original String
         String original = "madam";
 
-        // Create Stack
+        // Create Stack and Queue
         Stack<Character> stack = new Stack<>();
+        Queue<Character> queue = new LinkedList<>();
 
-        // Push all characters into stack
+        // Insert characters into both data structures
         for (int i = 0; i < original.length(); i++) {
-            stack.push(original.charAt(i));
+            char ch = original.charAt(i);
+            stack.push(ch);     // LIFO
+            queue.add(ch);      // FIFO
         }
 
-        // Pop characters and build reversed string
-        String reversed = "";
+        boolean isPalindrome = true;
 
+        // Compare dequeue (FIFO) with pop (LIFO)
         while (!stack.isEmpty()) {
-            reversed = reversed + stack.pop();
+
+            char fromStack = stack.pop();     // Last In First Out
+            char fromQueue = queue.remove();  // First In First Out
+
+            if (fromStack != fromQueue) {
+                isPalindrome = false;
+                break;
+            }
         }
 
-        // Compare original and reversed
-        if (original.equals(reversed)) {
+        if (isPalindrome) {
             System.out.println("The input string is palindrome");
         } else {
             System.out.println("The input string is not palindrome");
