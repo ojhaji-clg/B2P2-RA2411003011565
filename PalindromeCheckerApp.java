@@ -1,34 +1,30 @@
-
+import java.util.*;
 public class PalindromeCheckerApp {
     public static void main(String[] args) {
 
-        String original = "level";
-        char[] originalarray = original.toCharArray();
-        
-        int start = 0;
-        int end = originalarray.length -1;
+        // Original String
+        String original = "madam";
 
-        boolean isPalindrome = true;
+        // Create Stack
+        Stack<Character> stack = new Stack<>();
 
-        while(start < end) {
-            if(originalarray[start] == originalarray[end]){
-                isPalindrome = true;
-                start++;
-                end--;
-            }
-            else {
-                isPalindrome = false;
-                break;
-            }
+        // Push all characters into stack
+        for (int i = 0; i < original.length(); i++) {
+            stack.push(original.charAt(i));
         }
 
-        if(isPalindrome){
-            System.out.println("The input string is palindrome");
+        // Pop characters and build reversed string
+        String reversed = "";
 
-        }else {
+        while (!stack.isEmpty()) {
+            reversed = reversed + stack.pop();
+        }
+
+        // Compare original and reversed
+        if (original.equals(reversed)) {
+            System.out.println("The input string is palindrome");
+        } else {
             System.out.println("The input string is not palindrome");
         }
-
-        
     }
 }
