@@ -1,24 +1,34 @@
 
 public class PalindromeCheckerApp {
     public static void main(String[] args) {
-        
-    
-        // Original String
+
         String original = "level";
+        char[] originalarray = original.toCharArray();
+        
+        int start = 0;
+        int end = originalarray.length -1;
 
-        // String to store reversed value
-        String reversed = "";
+        boolean isPalindrome = true;
 
-        // Reverse using for loop
-        for (int i = original.length() - 1; i >= 0; i--) {
-            reversed = reversed + original.charAt(i);
+        while(start < end) {
+            if(originalarray[start] == originalarray[end]){
+                isPalindrome = true;
+                start++;
+                end--;
+            }
+            else {
+                isPalindrome = false;
+                break;
+            }
         }
 
-        // Compare original and reversed using equals()
-        if (original.equals(reversed)) {
-            System.out.println(original + " is a Palindrome.");
-        } else {
-            System.out.println(original + " is NOT a Palindrome.");
+        if(isPalindrome){
+            System.out.println("The input string is palindrome");
+
+        }else {
+            System.out.println("The input string is not palindrome");
         }
+
+        
     }
 }
