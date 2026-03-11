@@ -1,17 +1,10 @@
 public class PalindromeCheckerApp {
 
     public static void main(String[] args) {
-        String word = "madam";
-        String reversedWord = "";
-
-        for (int i = word.length() - 1; i >= 0; i--) {
-            reversedWord = reversedWord + word.charAt(i);
-        }
-
-        if (word.equals(reversedWord)) {
-            System.out.println(word + " is a Palindrome.");
-        } else {
-            System.out.println(word + " is NOT a Palindrome.");
-        }
+        String input = "madam";
+        PalindromeStrategy strategy = new ReverseStrategy();  // swap in another impl
+        boolean result = strategy.isPalindrome(input);
+        System.out.println("Using " + strategy.getClass().getSimpleName() + ": "
+            + input + (result ? " is" : " is NOT") + " a palindrome");
     }
 }
