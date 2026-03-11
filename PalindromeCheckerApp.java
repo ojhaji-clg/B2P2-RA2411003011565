@@ -1,22 +1,21 @@
 public class PalindromeCheckerApp {
 
     public static void main(String[] args) {
-        String word = "madam";
+        String input = "A man a plan a canal Panama";
+        String processed = input.replaceAll("\\s+", "").toLowerCase();
 
-        if (isPalindromeRecursive(word, 0, word.length() - 1)) {
-            System.out.println(word + " is a palindrome (recursive check).");
+        if (isPalindrome(processed)) {
+            System.out.println(input + " is a palindrome (case/space ignored).");
         } else {
-            System.out.println(word + " is NOT a palindrome (recursive check).");
+            System.out.println(input + " is NOT a palindrome (case/space ignored).");
         }
     }
 
-    private static boolean isPalindromeRecursive(String s, int left, int right) {
-        if (left >= right) {
-            return true;
+    private static boolean isPalindrome(String s) {
+        int left = 0, right = s.length() - 1;
+        while (left < right) {
+            if (s.charAt(left++) != s.charAt(right--)) return false;
         }
-        if (s.charAt(left) != s.charAt(right)) {
-            return false;
-        }
-        return isPalindromeRecursive(s, left + 1, right - 1);
+        return true;
     }
 }
